@@ -2,6 +2,15 @@ name: Publish MCP Registry metadata
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Citation servers to publish
+        type: choice
+        required: true
+        default: workspace
+        options:
+          - workspace
+          - documentation
 
 permissions:
   contents: read
@@ -37,13 +46,21 @@ jobs:
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
             "$archive"
           tar xzf "$archive" mcp-publisher
-      - name: Validate metadata
+      - name: Validate documentation metadata
+        if: inputs.target == 'documentation'
+        run: ./mcp-publisher validate server-docs.json
+      - name: Validate workspace metadata
+        if: inputs.target == 'workspace'
         run: |
           ./mcp-publisher validate server.json
           ./mcp-publisher validate server-read.json
       - name: Authenticate with repository identity
         run: ./mcp-publisher login github-oidc
-      - name: Publish metadata
+      - name: Publish documentation metadata
+        if: inputs.target == 'documentation'
+        run: ./mcp-publisher publish --skip-existing server-docs.json
+      - name: Publish workspace metadata
+        if: inputs.target == 'workspace'
         run: |
           ./mcp-publisher publish --skip-existing server.json
           ./mcp-publisher publish --skip-existing server-read.json
