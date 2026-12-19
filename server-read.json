@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Reload-Apps/citation-read",
+  "title": "Citation document search",
+  "description": "Search and fetch documents in an authorized Citation workspace with read access only.",
+  "version": "1.0.0",
+  "websiteUrl": "https://citation.co/",
+  "icons": [
+    {
+      "src": "https://citation.co/brand/citation-connector-icon-512.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://citation.co/mcp/read"
+    }
+  ]
+}
