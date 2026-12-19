@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Reload-Apps/citation-docs",
+  "title": "Citation documentation",
+  "description": "Search and read public Citation guides, citation examples and API instructions without an account.",
+  "version": "1.0.0",
+  "websiteUrl": "https://citation.co/docs",
+  "icons": [
+    {
+      "src": "https://citation.co/brand/citation-connector-icon-512.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://citation.co/mcp/docs"
+    }
+  ]
+}
