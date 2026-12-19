@@ -15,7 +15,7 @@ jobs:
       contents: read
       id-token: write
     env:
-      MCP_PUBLISHER_VERSION: v1.8.6
+      MCP_PUBLISHER_VERSION: v1.8.41
     steps:
       - name: Checkout metadata
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -38,8 +38,12 @@ jobs:
             "$archive"
           tar xzf "$archive" mcp-publisher
       - name: Validate metadata
-        run: ./mcp-publisher validate server.json
+        run: |
+          ./mcp-publisher validate server.json
+          ./mcp-publisher validate server-read.json
       - name: Authenticate with repository identity
         run: ./mcp-publisher login github-oidc
       - name: Publish metadata
-        run: ./mcp-publisher publish server.json
+        run: |
+          ./mcp-publisher publish --skip-existing server.json
+          ./mcp-publisher publish --skip-existing server-read.json
