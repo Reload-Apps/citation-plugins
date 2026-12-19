@@ -14,6 +14,30 @@ Find and read saved documents and sources. Create or revise drafts after a user 
 
 Citation checks inspect saved metadata and citation links. They do not perform plagiarism scanning or comprehensive factual verification. The MCP tools do not delete, invite, share, publish, send messages, execute payments or run arbitrary code. Write tools use idempotency keys and document version checks.
 
+## Choose a Citation MCP server
+
+All three servers use Streamable HTTP. To use the public documentation server or the document search server, add its URL directly to a compatible client. Installing the plugin only configures the workspace server.
+
+| Registry entry | Remote URL | Access | Manifest |
+| --- | --- | --- | --- |
+| [citation](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Reload-Apps%2Fcitation/versions/latest) | `https://citation.co/mcp` | Sign in and authorize one workspace. Read, write and export permissions are separate. The plugin connects here. | [server.json](./server.json) |
+| [citation-read](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Reload-Apps%2Fcitation-read/versions/latest) | `https://citation.co/mcp/read` | Authorize document and source reading separately for this endpoint. Only search and fetch are available. | [server-read.json](./server-read.json) |
+| [citation-docs](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Reload-Apps%2Fcitation-docs/versions/latest) | `https://citation.co/mcp/docs` | Search and read published guides without a token or account. This server has no access to your workspace. | [server-docs.json](./server-docs.json) |
+
+See the [Citation MCP guide](https://citation.co/docs/mcp) for permissions and setup. On the documentation server, call `search_citation_guides` with `{"query":"APA"}`, then pass a returned slug to `get_citation_guide`. The [Citation generator](https://citation.co/) and [style guides](https://citation.co/docs/citation-styles) cover reference formatting.
+
+## Try the Citation API without a key
+
+The [API sandbox](https://citation.co/docs/sandbox) serves fixed sample records. Omit credentials and personal data. This request uses no credits.
+
+```bash
+curl "https://citation.co/sandbox/v1/documents?limit=1"
+```
+
+The first item is `Example notes`. Use `next_cursor` as the `after` parameter to read the next page. See the [sandbox OpenAPI document](https://citation.co/sandbox/openapi.json) for both sample operations.
+
+For saved work, follow the [Citation API guide](https://citation.co/docs/api) to use a scoped workspace key, or the [Citation CLI guide](https://citation.co/docs/cli) to use a workspace token through MCP. The [API deprecation policy](https://citation.co/docs/deprecation) covers compatibility and migration.
+
 ## Included files
 
 The Cursor manifest is `.cursor-plugin/plugin.json`. The Claude ecosystem manifest is `.claude-plugin/plugin.json`, which is also accepted by Grok Build. Both use the same `skills/` content. Cursor uses `mcp.json`; the Claude manifest declares its MCP endpoint directly. No hooks, executables, package installers or telemetry are bundled.
