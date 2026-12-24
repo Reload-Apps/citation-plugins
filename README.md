@@ -20,9 +20,9 @@ All three servers use Streamable HTTP. To use the public documentation server or
 
 | Registry entry | Remote URL | Access | Manifest |
 | --- | --- | --- | --- |
-| [citation](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Reload-Apps%2Fcitation/versions/latest) | `https://citation.co/mcp` | Sign in and authorize one workspace. Read, write and export permissions are separate. The plugin connects here. | [server.json](./server.json) |
-| [citation-read](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Reload-Apps%2Fcitation-read/versions/latest) | `https://citation.co/mcp/read` | Authorize document and source reading separately for this endpoint. Only search and fetch are available. | [server-read.json](./server-read.json) |
-| [citation-docs](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Reload-Apps%2Fcitation-docs/versions/latest) | `https://citation.co/mcp/docs` | Search and read published guides without a token or account. This server has no access to your workspace. | [server-docs.json](./server-docs.json) |
+| [citation](https://registry.modelcontextprotocol.io/v0.1/servers/co.citation%2Fcitation/versions/latest) | `https://citation.co/mcp` | Sign in and authorize one workspace. Read, write and export permissions are separate. The plugin connects here. | [server.json](./server.json) |
+| [citation-read](https://registry.modelcontextprotocol.io/v0.1/servers/co.citation%2Fcitation-read/versions/latest) | `https://citation.co/mcp/read` | Authorize document and source reading separately for this endpoint. Only search and fetch are available. | [server-read.json](./server-read.json) |
+| [citation-docs](https://registry.modelcontextprotocol.io/v0.1/servers/co.citation%2Fcitation-docs/versions/latest) | `https://citation.co/mcp/docs` | Search and read published guides without a token or account. This server has no access to your workspace. | [server-docs.json](./server-docs.json) |
 
 See the [Citation MCP guide](https://citation.co/docs/mcp) for permissions and setup. On the documentation server, call `search_citation_guides` with `{"query":"APA"}`, then pass a returned slug to `get_citation_guide`. The [Citation generator](https://citation.co/) and [style guides](https://citation.co/docs/citation-styles) cover reference formatting.
 

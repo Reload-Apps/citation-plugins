@@ -22,7 +22,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write
     env:
       MCP_PUBLISHER_VERSION: v1.8.41
     steps:
@@ -54,8 +53,10 @@ jobs:
         run: |
           ./mcp-publisher validate server.json
           ./mcp-publisher validate server-read.json
-      - name: Authenticate with repository identity
-        run: ./mcp-publisher login github-oidc
+      - name: Authenticate with domain DNS identity
+        env:
+          MCP_DNS_PRIVATE_KEY: ${{ secrets.MCP_DNS_PRIVATE_KEY }}
+        run: ./mcp-publisher login dns --domain citation.co --private-key "$MCP_DNS_PRIVATE_KEY"
       - name: Publish documentation metadata
         if: inputs.target == 'documentation'
         run: ./mcp-publisher publish --skip-existing server-docs.json

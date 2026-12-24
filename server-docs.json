@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Reload-Apps/citation-docs",
+  "name": "co.citation/citation-docs",
   "title": "Citation documentation",
   "description": "Search and read public Citation guides, citation examples and API instructions without an account.",
   "version": "1.0.0",

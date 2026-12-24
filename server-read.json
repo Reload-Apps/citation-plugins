@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Reload-Apps/citation-read",
+  "name": "co.citation/citation-read",
   "title": "Citation document search",
   "description": "Search and fetch documents in an authorized Citation workspace with read access only.",
   "version": "1.0.0",
